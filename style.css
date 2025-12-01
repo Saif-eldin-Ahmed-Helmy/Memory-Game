@@ -1,0 +1,147 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background-color: #F6F6F6;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    border: 4px solid #00e1ff;
+    width: 450px;
+}
+
+.overlay-content h1 {
+    margin: 0 0 20px;
+    font-size: 40px;
+    color: #333;
+}
+
+.overlay-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.final-time {
+    font-size: 60px;
+    font-weight: bold;
+    color: #00e1ff;
+    margin-bottom: 30px;
+}
+
+.btn-start {
+    background-color: #F44336;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-start:hover {
+    background-color: #d32f2f;
+}
+
+/* --- GAME UI --- */
+.game-info-container {
+    width: 50vw;
+    background-color: #F6F6F6;
+    padding: 20px;
+    font-size: 2rem;
+    border: 2px solid #00e1ff;
+    display: flex;
+    justify-content: space-between;
+    margin: 20px auto;
+}
+
+#game-blocks-container {
+    display: flex;
+    width: 50vw;
+    flex-wrap: wrap;
+    margin: 20px auto;
+}
+
+/* Utility Class: Stop clicking logic */
+#game-blocks-container.no-clicking {
+    pointer-events: none;
+}
+
+/* --- THE CARD --- */
+#game-blocks-container .game-card {
+    width: 10vw;
+    height: 10vw;
+    transition: transform .5s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Flip Logic */
+#game-blocks-container .game-card.is-flipped,
+#game-blocks-container .game-card.has-match {
+    transform: rotateY(180deg);
+    pointer-events: none;
+}
+
+/* Faces Common Styles */
+#game-blocks-container .game-card .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    backface-visibility: hidden;
+    border: 5px solid #00e1ff;
+}
+
+/* Front Face (Question Mark) */
+#game-blocks-container .game-card .front {
+    background-color: #333;
+    line-height: 10vw;
+}
+
+#game-blocks-container .game-card .front:before {
+    content: "?";
+    color: white;
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+/* Back Face (Flag) */
+#game-blocks-container .game-card .back {
+    background-color: #474751;
+    transform: rotateY(180deg);
+    padding: 20px; /* Moves flag away from borders */
+}
+
+/* The Image */
+#game-blocks-container .game-card img {
+    width: 100%;
+    height: 100%;
+}
